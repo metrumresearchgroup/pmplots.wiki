@@ -10,6 +10,7 @@ library(yspec)
 
 #+ setup, include=FALSE
 knitr::opts_chunk$set(fig.width = 5, fig.height = 5)
+theme_set(theme_bw() + theme(legend.position = "top"))
 
 #' # Load the data set
 data <- pmplots_data_obs()
@@ -29,15 +30,18 @@ fl <- ys_flags(spec)
 labs <- list(ETA1 = "ETA-CL", ETA2 = "ETA-V", ETA3 = "ETA-KA",
              NPDE = "npde", RES = "Residual")
 
+
+#' # Series with auto labels
+#'
 data <- pm_label_columns(data, spec, labs)
 
-#' # DV PRED
+#' ## DV PRED
 
 dv_pred(data)
 
 dv_ipred(data)
 
-#' # NPDE
+#' ## NPDE
 
 npde_time(data)
 
@@ -50,7 +54,7 @@ npde_hist(data)
 npde_q(data)
 
 
-#' # CWRES
+#' ## CWRES
 cwres_time(data)
 
 cwres_tad(data)
@@ -61,7 +65,7 @@ cwres_hist(data)
 
 cwres_q(data)
 
-#' # Displays
+#' ## Displays
 #'
 #+ fig.height = 7
 npde_panel(data)
@@ -74,7 +78,7 @@ cwres_covariate(data, x = fl$contCov)
 
 eta_covariate(data, y = "ETA1", x = fl$contCov)
 
-#' # Wrap
+#' ## Wrap
 
 #+ fig.height = 4, fig.width = 6
 wrap_dv_preds(data)
@@ -96,7 +100,7 @@ wrap_cont_cont(
 )
 
 
-#' # Pairs plots
+#' ## Pairs plots
 #'
 #' Defaults to line break at unit
 
@@ -105,6 +109,26 @@ pairs_plot(data, fl$contCov)
 
 pairs_plot(data, fl$contCov, unit_break = FALSE)
 
+
+#' # Relabeled
+data <- pm_label_rm(data)
+
+#' ## Single pmplot
+p <- dv_pred(data)
+
+p
+
+p <- pmp_relabel(p, spec)
+
+p
+
+#' ## List of pmplots
+p <- dv_preds(data) %>% pmp_relabel(spec)
+
+#+ fig.width = 8, fig.height = 4
+pm_grid(p)
+
+
 #' # Relabel patchwork
 data <- pm_label_rm(data)
 
@@ -112,11 +136,47 @@ p <- npde_panel(data)
 
 class(p)[[1]]
 
+#+ fig.height = 8
 p
 
+#+ fig.height = 8
 pmp_relabel(p, spec)
 
-#' # Relabel at
+#' ## Relabel ggplots
+
+p1 <- ggplot(data, aes(TIME, DV)) + geom_point()
+p2 <- ggplot(data, aes(TIME, RES)) + geom_point()
+
+pm_relabel(p1, spec)
+
+#+ fig.width = 8, fig.height = 4
+pm_relabel(list(p1, p2), spec, labs) %>% pm_grid()
+
+
+#' ## Relabel wrapped plots
+p <- wrap_cont_time(data, y = c("WT", "RES"))
+
+#+ fig.width = 8, fig.height = 4
+pmp_relabel_wrap(p, spec, labs)
+
+#' ## Relabel pairs plots
+p <- pairs_plot(data, c("WT", "SCR"))
+
+p
+
+p <- pmp_relabel_pairs(p, spec, labs)
+
+p
+
+#' ## Override with labs
+#'
+p <- res_pred(data)
+
+tmp <- list(RES = "Model residuals", PRED = "Pedict")
+
+pmp_relabel(p, spec, tmp)
+
+#' ## Relabel at
 #'
 data <- pm_label_rm(data)
 
@@ -124,7 +184,7 @@ p <- dv_preds(data)
 
 p <- relabel_at(p, "IPRED", spec)
 
-#+ fig.width = 6, fig.height = 4
+#+ fig.width = 9, fig.height = 4
 pm_grid(p)
 
 p <- dv_preds(data)
@@ -132,4 +192,69 @@ p <- dv_preds(data)
 p <- relabel_at(p, re = "PRED", spec = spec)
 
 pm_grid(p)
+
+
+#' ## Lower level labeling
+#'
+#'
+#' ### Relabel pmplot
+p <- dv_pred(data)
+
+p + pmp_gg_labs(spec)
+
+#' ### Relabel ggplot
+p <- ggplot(data, aes(TIME, DV)) + geom_point()
+
+p + pm_gg_labs(spec)
+
+#' ### Relabel patchwork
+pp <- p + p
+
+#+ fig.width = 9, fig.height = 4
+pp & pm_gg_labs(spec)
+
+#' ### Redirect lookup
+#'
+p + pm_gg_labs(spec, x = "STUDYc")
+
+
+#' ### Bypass lookup
+#'
+p + pm_gg_labs(spec, y = I("dependent variable"))
+
+#' # Label other aesthetics
+#'
+#' ## Color
+#'
+p <- ggplot(data, aes(TIME, DV, color = factor(CP))) + geom_point()
+
+#' x, y, and color get labeled
+#'
+#+ fig.width = 7
+p + (p + pm_gg_labs(spec))
+
+#' ## Fill
+#'
+p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
+
+#+ fig.width = 9
+p + (p + pm_gg_labs(spec))
+
+
+#' ## Linetype
+#'
+dd <- filter(data, ID==first(ID), .by = CPc)
+
+p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
+
+#+ fig.width = 9
+p + (p + pm_gg_labs(spec))
+
+#' ## Shape
+#'
+
+p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
+
+#+ fig.width = 9
+p + (p + pm_gg_labs(spec))
 
