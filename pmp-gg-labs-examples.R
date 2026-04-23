@@ -232,11 +232,12 @@ p + pm_gg_labs(spec, y = I("dependent variable"))
 #+ fig.height = 4
 dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec)
+#+
 
 #+ fig.height = 4
 dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec, x_break = 25)
-
+#+
 
 #' # Label other aesthetics
 #'

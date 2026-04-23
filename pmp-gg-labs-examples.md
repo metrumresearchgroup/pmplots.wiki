@@ -444,7 +444,7 @@ dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec, x_break = 25)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-34-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
 
 # Label other aesthetics
 
@@ -460,7 +460,7 @@ x, y, and color get labeled
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-36-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-38-1.png)<!-- -->
 
 ## Fill
 
@@ -472,7 +472,7 @@ p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-38-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
 
 ## Linetype
 
@@ -486,7 +486,7 @@ p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
 
 ## Shape
 
@@ -498,4 +498,4 @@ p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-44-1.png)<!-- -->
