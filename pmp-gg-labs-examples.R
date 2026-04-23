@@ -9,7 +9,7 @@ library(pmplots)
 library(yspec)
 
 #+ setup, include=FALSE
-knitr::opts_chunk$set(fig.width = 5, fig.height = 5)
+knitr::opts_chunk$set(fig.width = 5, fig.height = 5, message = FALSE)
 theme_set(theme_bw() + theme(legend.position = "top"))
 
 #' # Load the data set
@@ -229,6 +229,11 @@ p + pm_gg_labs(spec, y = I("dependent variable"))
 #' it yourself in the spec
 #'
 
+#+ fig.height = 4
+dv_preds(data) %>%
+  pm_grid() & pmp_gg_labs(spec)
+
+#+ fig.height = 4
 dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec, x_break = 25)
 
