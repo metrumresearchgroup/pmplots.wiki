@@ -1,30 +1,11 @@
-pmp-gg-labs and pm-gg-labs examples
+pmp-gg-labs and pm-gg-labs examples (gh-122)
 ================
 kyleb
-2026-04-22
+2026-04-23
 
 ``` r
 library(dplyr)
-```
-
-    ## 
-    ## Attaching package: 'dplyr'
-
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     filter, lag
-
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     intersect, setdiff, setequal, union
-
-``` r
 library(pmplots)
-```
-
-    ## Loading required package: ggplot2
-
-``` r
 library(yspec)
 ```
 
@@ -107,6 +88,47 @@ npde_q(data)
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-5.png)<!-- -->
 
+``` r
+npde_cont(data, x = fl$contCov)
+```
+
+    ## $WT
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-6.png)<!-- -->
+
+    ## 
+    ## $SCR
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-7.png)<!-- -->
+
+    ## 
+    ## $ALB
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-8.png)<!-- -->
+
+    ## 
+    ## $AGE
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-9.png)<!-- -->
+
+``` r
+npde_cat(data, x = fl$catCov)
+```
+
+    ## $CPc
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-10.png)<!-- -->
+
+    ## 
+    ## $STUDYc
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-11.png)<!-- -->
+
+    ## 
+    ## $RF
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-7-12.png)<!-- -->
+
 ## CWRES
 
 ``` r
@@ -139,6 +161,47 @@ cwres_q(data)
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-5.png)<!-- -->
 
+``` r
+cwres_cont(data, x = fl$contCov)
+```
+
+    ## $WT
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-6.png)<!-- -->
+
+    ## 
+    ## $SCR
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-7.png)<!-- -->
+
+    ## 
+    ## $ALB
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-8.png)<!-- -->
+
+    ## 
+    ## $AGE
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-9.png)<!-- -->
+
+``` r
+cwres_cat(data, x = fl$catCov)
+```
+
+    ## $CPc
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-10.png)<!-- -->
+
+    ## 
+    ## $STUDYc
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-11.png)<!-- -->
+
+    ## 
+    ## $RF
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-8-12.png)<!-- -->
+
 ## Displays
 
 ``` r
@@ -154,16 +217,28 @@ cwres_panel(data)
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-2.png)<!-- -->
 
 ``` r
-npde_covariate(data, x = fl$contCov)
+npde_hist_q(data)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-3.png)<!-- -->
 
 ``` r
-cwres_covariate(data, x = fl$contCov)
+cwres_hist_q(data)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-4.png)<!-- -->
+
+``` r
+npde_covariate(data, x = fl$contCov)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-5.png)<!-- -->
+
+``` r
+cwres_covariate(data, x = fl$contCov)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-6.png)<!-- -->
 
 ``` r
 eta_covariate(data, y = "ETA1", x = fl$contCov)
@@ -171,7 +246,7 @@ eta_covariate(data, y = "ETA1", x = fl$contCov)
 
     ## $ETA1
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-5.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-9-7.png)<!-- -->
 
 ## Wrap
 
@@ -322,6 +397,12 @@ pmp_relabel_wrap(p, spec, labs)
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-22-1.png)<!-- -->
 
+``` r
+pmp_relabel_wrap(p, spec, labs, unit_break = TRUE)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-22-2.png)<!-- -->
+
 ## Relabel pairs plots
 
 ``` r
@@ -332,13 +413,25 @@ p
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-23-1.png)<!-- -->
 
+By default, we break at the unit; can opt out
+
 ``` r
 p <- pmp_relabel_pairs(p, spec, labs)
 
 p
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-23-2.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-24-1.png)<!-- -->
+
+Optionally, break long labels
+
+``` r
+p <- pairs_plot(data, c("AAG", "AST", "ALT"))
+
+pmp_relabel_pairs(p, spec, labs, f_break = 20)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-25-1.png)<!-- -->
 
 ## Override with labs
 
@@ -350,7 +443,7 @@ tmp <- list(RES = "Model residuals", PRED = "Pedict")
 pmp_relabel(p, spec, tmp)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-24-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-26-1.png)<!-- -->
 
 ## Relabel at
 
@@ -366,7 +459,7 @@ p <- relabel_at(p, "IPRED", spec)
 pm_grid(p)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-26-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-28-1.png)<!-- -->
 
 ``` r
 p <- dv_preds(data)
@@ -376,7 +469,7 @@ p <- relabel_at(p, re = "PRED", spec = spec)
 pm_grid(p)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-26-2.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-28-2.png)<!-- -->
 
 ## Lower level labeling
 
@@ -388,7 +481,7 @@ p <- dv_pred(data)
 p + pmp_gg_labs(spec)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-27-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-29-1.png)<!-- -->
 
 ### Relabel ggplot
 
@@ -398,7 +491,7 @@ p <- ggplot(data, aes(TIME, DV)) + geom_point()
 p + pm_gg_labs(spec)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-28-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-30-1.png)<!-- -->
 
 ### Relabel patchwork
 
@@ -410,7 +503,7 @@ pp <- p + p
 pp & pm_gg_labs(spec)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-30-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-32-1.png)<!-- -->
 
 ### Redirect lookup
 
@@ -418,7 +511,7 @@ pp & pm_gg_labs(spec)
 p + pm_gg_labs(spec, x = "STUDYc")
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-31-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-33-1.png)<!-- -->
 
 ### Bypass lookup
 
@@ -426,7 +519,7 @@ p + pm_gg_labs(spec, x = "STUDYc")
 p + pm_gg_labs(spec, y = I("dependent variable"))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-32-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-34-1.png)<!-- -->
 
 ### Dynamically break a long x or y axis label
 
@@ -437,16 +530,20 @@ dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-33-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
 
 ``` r
 dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec, x_break = 25)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-37-1.png)<!-- -->
 
 # Label other aesthetics
+
+This is *only* supported by the general ggplot handlers; pmplots doesn’t
+isn’t set up to do a great job handling color, fill, linetype, shape;
+but this should be totally doable through `pm_gg_labs()`.
 
 ## Color
 
@@ -460,7 +557,7 @@ x, y, and color get labeled
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-38-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
 
 ## Fill
 
@@ -472,7 +569,7 @@ p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
 
 ## Linetype
 
@@ -486,7 +583,7 @@ p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-44-1.png)<!-- -->
 
 ## Shape
 
@@ -498,4 +595,4 @@ p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-44-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-46-1.png)<!-- -->

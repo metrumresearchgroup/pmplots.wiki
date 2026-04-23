@@ -1,9 +1,10 @@
 #' ---
 #' output: github_document
-#' title: pmp-gg-labs and pm-gg-labs examples
+#' title: pmp-gg-labs and pm-gg-labs examples (gh-122)
 #' ---
 #'
 
+#+ message = FALSE
 library(dplyr)
 library(pmplots)
 library(yspec)
@@ -53,6 +54,9 @@ npde_hist(data)
 
 npde_q(data)
 
+npde_cont(data, x = fl$contCov)
+
+npde_cat(data, x = fl$catCov)
 
 #' ## CWRES
 cwres_time(data)
@@ -65,12 +69,20 @@ cwres_hist(data)
 
 cwres_q(data)
 
+cwres_cont(data, x = fl$contCov)
+
+cwres_cat(data, x = fl$catCov)
+
 #' ## Displays
 #'
 #+ fig.height = 7
 npde_panel(data)
 
 cwres_panel(data)
+
+npde_hist_q(data)
+
+cwres_hist_q(data)
 
 npde_covariate(data, x = fl$contCov)
 
@@ -159,14 +171,23 @@ p <- wrap_cont_time(data, y = c("WT", "RES"))
 #+ fig.width = 8, fig.height = 4
 pmp_relabel_wrap(p, spec, labs)
 
+pmp_relabel_wrap(p, spec, labs, unit_break = TRUE)
+
 #' ## Relabel pairs plots
 p <- pairs_plot(data, c("WT", "SCR"))
 
 p
 
+#' By default, we break at the unit; can opt out
 p <- pmp_relabel_pairs(p, spec, labs)
 
 p
+
+#' Optionally, break long labels
+p <- pairs_plot(data, c("AAG", "AST", "ALT"))
+
+pmp_relabel_pairs(p, spec, labs, f_break = 20)
+
 
 #' ## Override with labs
 #'
@@ -240,6 +261,10 @@ dv_preds(data) %>%
 #+
 
 #' # Label other aesthetics
+#'
+#' This is _only_ supported by the general ggplot handlers; pmplots doesn't
+#' isn't set up to do a great job handling color, fill, linetype, shape; but
+#' this should be totally doable through `pm_gg_labs()`.
 #'
 #' ## Color
 #'
