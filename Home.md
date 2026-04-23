@@ -1,3 +1,4 @@
 Welcome to the pmplots wiki!
 
-- Examples for gh-122 [pmp-gg-labs-examples.md](pmp-gg-labs-examples.md)
+- Examples for gh-122 [pmp-gg-labs-examples](https://github.com/metrumresearchgroup/pmplots/wiki/pmp-gg-labs-examples)
+  
