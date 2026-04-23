@@ -534,6 +534,21 @@ p + pm_gg_labs(spec, y = I("dependent variable"))
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-32-1.png)<!-- -->
 
+### Dynamically break a long x or y axis label
+
+Could be some trial and error, but beats doing it yourself in the spec
+
+``` r
+dv_preds(data) %>%
+  pm_grid() & pmp_gg_labs(spec, x_break = 25)
+```
+
+    ## `geom_smooth()` using formula = 'y ~ x'
+    ## `geom_smooth()` using formula = 'y ~ x'
+    ## `geom_smooth()` using formula = 'y ~ x'
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-33-1.png)<!-- -->
+
 # Label other aesthetics
 
 ## Color
@@ -548,7 +563,7 @@ x, y, and color get labeled
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-34-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
 
 ## Fill
 
@@ -560,7 +575,7 @@ p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-36-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-37-1.png)<!-- -->
 
 ## Linetype
 
@@ -574,7 +589,7 @@ p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-38-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-39-1.png)<!-- -->
 
 ## Shape
 
@@ -586,4 +601,4 @@ p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->

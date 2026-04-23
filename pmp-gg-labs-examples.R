@@ -222,6 +222,17 @@ p + pm_gg_labs(spec, x = "STUDYc")
 #'
 p + pm_gg_labs(spec, y = I("dependent variable"))
 
+
+#' ### Dynamically break a long x or y axis label
+#'
+#' Could be some trial and error, but beats doing
+#' it yourself in the spec
+#'
+
+dv_preds(data) %>%
+  pm_grid() & pmp_gg_labs(spec, x_break = 25)
+
+
 #' # Label other aesthetics
 #'
 #' ## Color
