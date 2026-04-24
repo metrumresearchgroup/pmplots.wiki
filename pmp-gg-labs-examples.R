@@ -32,6 +32,13 @@ labs <- list(ETA1 = "ETA-CL", ETA2 = "ETA-V", ETA3 = "ETA-KA",
              NPDE = "npde", RES = "Residual")
 
 
+
+
+
+
+
+
+
 #' # Series with auto labels
 #'
 data <- pm_label_columns(data, spec, labs)
