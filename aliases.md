@@ -122,7 +122,7 @@ try(pm_set_aliases(WEIGHT = WT))
 ```
 
     ## Error in pm_set_aliases(WEIGHT = WT) : 
-    ##   only certain columns can be aliased; see `pmplots::pm_axis_data$col`.
+    ##   only certain columns can be aliased; see `pm_show_canonical()`.
 
 # View aliases
 
@@ -142,3 +142,12 @@ pm_aliases()
 ```
 
     ## [pmplots] no aliases were found.
+
+# Show canonical names
+
+``` r
+pm_show_canonical()
+```
+
+    ##  [1] "CWRES"  "CWRESI" "RES"    "WRES"   "TIME"   "TAD"    "TAFD"   "PRED"  
+    ##  [9] "IPRED"  "DV"     "NPDE"

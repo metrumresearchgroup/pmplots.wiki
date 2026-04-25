@@ -103,3 +103,5 @@ pm_aliases()
 pm_clear_aliases()
 pm_aliases()
 
+#' # Show canonical names
+pm_show_canonical()
