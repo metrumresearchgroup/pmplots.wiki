@@ -1,4 +1,4 @@
-Proposal for aliasing canonical names
+Proposal for aliasing canonical names in pmplots
 ================
 kyleb
 2026-04-24
@@ -67,7 +67,8 @@ The user will be able to set aliases to these canonical names
 pm_set_aliases(TAFD = TIME, TALD = TAD)
 ```
 
-We can decide if the new name should be on the left or the right.
+The specification follows `tidyselect` rename syntax (`new = old` or
+`alias = canonical name`).
 
 With these aliases, whenever pmplots is expecting `TIME` it will use
 `TAFD` instead.

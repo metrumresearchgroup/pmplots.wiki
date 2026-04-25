@@ -1,6 +1,6 @@
 #' ---
 #' output: github_document
-#' title: Proposal for aliasing canonical names
+#' title: Proposal for aliasing canonical names in pmplots
 #' ---
 #'
 
@@ -58,7 +58,8 @@ try(npde_tad(data))
 pm_set_aliases(TAFD = TIME, TALD = TAD)
 
 #'
-#' We can decide if the new name should be on the left or the right.
+#' The specification follows `tidyselect` rename syntax (`new = old` or
+#' `alias = canonical name`).
 #'
 #' With these aliases, whenever pmplots is expecting `TIME` it will use
 #' `TAFD` instead.
