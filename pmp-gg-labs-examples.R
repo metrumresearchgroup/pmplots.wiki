@@ -32,13 +32,6 @@ labs <- list(ETA1 = "ETA-CL", ETA2 = "ETA-V", ETA3 = "ETA-KA",
              NPDE = "npde", RES = "Residual")
 
 
-
-
-
-
-
-
-
 #' # Series with auto labels
 #'
 data <- pm_label_columns(data, spec, labs)
@@ -266,6 +259,22 @@ dv_preds(data) %>%
 dv_preds(data) %>%
   pm_grid() & pmp_gg_labs(spec, x_break = 25)
 #+
+
+#' ### Dynamically break a specific column
+#'
+#' `x_break` and `y_break` just break the x- or y- axis
+#' label.
+#'
+#' For composite plots, this might not be straightfoward.
+#'
+#' Use `col_break` to name a specific column and break
+#' that axis title wherever it appears.
+spec2 <- update_short(spec, TIME = "Time after the very first dose")
+
+npde_panel(data) & pmp_gg_labs(spec2)
+
+npde_panel(data) &
+  pmp_gg_labs(spec2, col_break = c(TIME = 25, TAD = 10))
 
 #' # Label other aesthetics
 #'

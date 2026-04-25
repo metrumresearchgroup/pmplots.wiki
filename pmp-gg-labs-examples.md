@@ -1,7 +1,7 @@
 pmp-gg-labs and pm-gg-labs examples (gh-122)
 ================
 kyleb
-2026-04-23
+2026-04-25
 
 ``` r
 library(dplyr)
@@ -539,6 +539,30 @@ dv_preds(data) %>%
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-37-1.png)<!-- -->
 
+### Dynamically break a specific column
+
+`x_break` and `y_break` just break the x- or y- axis label.
+
+For composite plots, this might not be straightfoward.
+
+Use `col_break` to name a specific column and break that axis title
+wherever it appears.
+
+``` r
+spec2 <- update_short(spec, TIME = "Time after the very first dose")
+
+npde_panel(data) & pmp_gg_labs(spec2)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-39-1.png)<!-- -->
+
+``` r
+npde_panel(data) &
+  pmp_gg_labs(spec2, col_break = c(TIME = 25, TAD = 10))
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-39-2.png)<!-- -->
+
 # Label other aesthetics
 
 This is *only* supported by the general ggplot handlers; pmplots doesn’t
@@ -557,7 +581,7 @@ x, y, and color get labeled
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->
 
 ## Fill
 
@@ -569,7 +593,7 @@ p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-43-1.png)<!-- -->
 
 ## Linetype
 
@@ -583,7 +607,7 @@ p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-44-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
 
 ## Shape
 
@@ -595,4 +619,4 @@ p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-46-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-47-1.png)<!-- -->
