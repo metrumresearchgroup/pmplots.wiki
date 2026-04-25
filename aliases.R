@@ -10,10 +10,27 @@ library(pmplots)
 library(yspec)
 
 #+ setup, include=FALSE
-knitr::opts_chunk$set(fig.width = 5, fig.height = 5, message = FALSE)
+knitr::opts_chunk$set(fig.width = 5, fig.height = 4, fig.align = "center", message = FALSE)
 theme_set(theme_bw() + theme(legend.position = "top"))
 
-#' # Load the data set
+#' # Overview
+#'
+#' A proposal for allowing users to alias certain canonical names in
+#' pmplots. The aliases apply only to this set of names that are assumed
+#' by different functions.
+#'
+#' For example, `dv_time()` expects columns named `DV` and `TIME`, in the
+#' data set. If you are using `TAFD` instead of `TIME`, the alias would allow
+#' you to call `dv_time()` and `pmplots` would use `data[["TAFD"]]` for the
+#' independent variable.
+#'
+#' The following examples show how you can establish aliases to these canonical
+#' names. The axis labels will be handled through another mechanism (the
+#' `yspec` object). When you set up an alias from `TAFD` to `TIME` and use the
+#' spec to label the axis, it will look at the `TAFD` spot in the spec for the
+#' title. More to come on that.
+#'
+
 data <- pmplots_data_obs()
 
 #+ echo = FALSE
@@ -38,7 +55,8 @@ try(npde_tad(data))
 #' The user will be able to set aliases to these canonical names
 #'
 
-set_aliases(TIME = "TAFD", TAD = "TALD")
+pm_set_aliases(TAFD = TIME, TALD = TAD)
+
 #'
 #' We can decide if the new name should be on the left or the right.
 #'
@@ -49,7 +67,7 @@ set_aliases(TIME = "TAFD", TAD = "TALD")
 #+ fig.height = 7
 npde_panel(data)
 
-#+ fig.height = 5
+#+ fig.height = 4
 npde_tad(data)
 
 #' # Limits
@@ -58,17 +76,29 @@ npde_tad(data)
 unlist(unname(pmplots:::pm_axis_data$col))
 
 
-#' For example, in your data set, "PRED" is there as "PREDICTED", you
+#' For example, in your data set, "PRED" is there as "PRD", you
 #' can alias that
-data <- rename(data, PREDICTED = PRED)
+data <- rename(data, PRD = PRED)
 
 try(dv_pred(data))
 
-set_aliases(PRED = "PREDICTED")
+pm_set_aliases(PRD = PRED)
 
 dv_pred(data)
 
 #' But you can't alias `WT`
 #'
 #'
-try(set_aliases(WT = "WEIGHT"))
+try(pm_set_aliases(WEIGHT = WT))
+
+#' # View aliases
+#'
+#+ message = TRUE
+pm_aliases()
+
+
+#' # Clear all aliases
+#+ message = TRUE
+pm_clear_aliases()
+pm_aliases()
+
