@@ -73,19 +73,13 @@ The specification follows `tidyselect` rename syntax (`new = old` or
 With these aliases, whenever pmplots is expecting `TIME` it will use
 `TAFD` instead.
 
-Now, `npde_panel()` works without `TIME` in the data set
+Now, `npde_panel()` works without `TIME` or `TAD` in the data set
 
 ``` r
 npde_panel(data)
 ```
 
 ![](aliases_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
-
-``` r
-npde_tad(data)
-```
-
-![](aliases_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
 
 # Limits
 
@@ -115,7 +109,7 @@ pm_set_aliases(PRD = PRED)
 dv_pred(data)
 ```
 
-![](aliases_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
+![](aliases_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
 
 But you can’t alias `WT`
 
