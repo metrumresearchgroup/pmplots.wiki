@@ -77,13 +77,13 @@ With these aliases, whenever pmplots is expecting `TIME` it will use
 npde_panel(data)
 ```
 
-<img src="aliases_files/figure-gfm/unnamed-chunk-7-1.png" alt="" style="display: block; margin: auto;" />
+![](aliases_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
 
 ``` r
 npde_tad(data)
 ```
 
-<img src="aliases_files/figure-gfm/unnamed-chunk-8-1.png" alt="" style="display: block; margin: auto;" />
+![](aliases_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
 
 # Limits
 
@@ -113,7 +113,7 @@ pm_set_aliases(PRD = PRED)
 dv_pred(data)
 ```
 
-<img src="aliases_files/figure-gfm/unnamed-chunk-10-1.png" alt="" style="display: block; margin: auto;" />
+![](aliases_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
 
 But you can’t alias `WT`
 

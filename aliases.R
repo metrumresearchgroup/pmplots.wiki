@@ -10,7 +10,7 @@ library(pmplots)
 library(yspec)
 
 #+ setup, include=FALSE
-knitr::opts_chunk$set(fig.width = 5, fig.height = 4, fig.align = "center", message = FALSE)
+knitr::opts_chunk$set(fig.width = 5, fig.height = 4, message = FALSE)
 theme_set(theme_bw() + theme(legend.position = "top"))
 
 #' # Overview
