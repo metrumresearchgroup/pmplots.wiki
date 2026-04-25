@@ -55,7 +55,6 @@ try(npde_tad(data))
 #'
 #' The user will be able to set aliases to these canonical names
 #'
-
 pm_set_aliases(TAFD = TIME, TALD = TAD)
 
 #'
@@ -64,6 +63,8 @@ pm_set_aliases(TAFD = TIME, TALD = TAD)
 #'
 #' With these aliases, whenever pmplots is expecting `TIME` it will use
 #' `TAFD` instead.
+#'
+#' Now, `npde_panel()` works without `TIME` in the data set
 #'
 
 #+ fig.height = 7

@@ -73,6 +73,8 @@ The specification follows `tidyselect` rename syntax (`new = old` or
 With these aliases, whenever pmplots is expecting `TIME` it will use
 `TAFD` instead.
 
+Now, `npde_panel()` works without `TIME` in the data set
+
 ``` r
 npde_panel(data)
 ```
