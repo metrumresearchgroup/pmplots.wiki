@@ -12,6 +12,7 @@ library(yspec)
 #+ setup, include=FALSE
 knitr::opts_chunk$set(fig.width = 5, fig.height = 4, message = FALSE)
 theme_set(theme_bw() + theme(legend.position = "top"))
+#+
 
 #' # Overview
 #'
@@ -74,7 +75,7 @@ npde_tad(data)
 #' # Limits
 #'
 #' This would only apply to certain canonical names
-unlist(unname(pmplots:::pm_axis_data$col))
+pm_show_canonical()
 
 
 #' For example, in your data set, "PRED" is there as "PRD", you

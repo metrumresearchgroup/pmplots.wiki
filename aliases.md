@@ -77,20 +77,20 @@ With these aliases, whenever pmplots is expecting `TIME` it will use
 npde_panel(data)
 ```
 
-![](aliases_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
+![](aliases_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
 
 ``` r
 npde_tad(data)
 ```
 
-![](aliases_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+![](aliases_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
 
 # Limits
 
 This would only apply to certain canonical names
 
 ``` r
-unlist(unname(pmplots:::pm_axis_data$col))
+pm_show_canonical()
 ```
 
     ##  [1] "CWRES"  "CWRESI" "RES"    "WRES"   "TIME"   "TAD"    "TAFD"   "PRED"  
@@ -113,7 +113,7 @@ pm_set_aliases(PRD = PRED)
 dv_pred(data)
 ```
 
-![](aliases_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
+![](aliases_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
 
 But you can’t alias `WT`
 
