@@ -550,18 +550,20 @@ wherever it appears.
 
 ``` r
 spec2 <- update_short(spec, TIME = "Time after the very first dose")
+```
 
+``` r
 npde_panel(data) & pmp_gg_labs(spec2)
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-39-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
 
 ``` r
 npde_panel(data) &
   pmp_gg_labs(spec2, col_break = c(TIME = 25, TAD = 10))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-39-2.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->
 
 # Label other aesthetics
 
@@ -581,7 +583,7 @@ x, y, and color get labeled
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-43-1.png)<!-- -->
 
 ## Fill
 
@@ -593,7 +595,7 @@ p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-43-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
 
 ## Linetype
 
@@ -607,7 +609,7 @@ p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-47-1.png)<!-- -->
 
 ## Shape
 
@@ -619,4 +621,4 @@ p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-47-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-49-1.png)<!-- -->

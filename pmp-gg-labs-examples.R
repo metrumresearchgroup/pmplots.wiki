@@ -271,8 +271,10 @@ dv_preds(data) %>%
 #' that axis title wherever it appears.
 spec2 <- update_short(spec, TIME = "Time after the very first dose")
 
+#+ fig.height = 7
 npde_panel(data) & pmp_gg_labs(spec2)
 
+#+ fig.height = 7
 npde_panel(data) &
   pmp_gg_labs(spec2, col_break = c(TIME = 25, TAD = 10))
 
@@ -288,7 +290,7 @@ p <- ggplot(data, aes(TIME, DV, color = factor(CP))) + geom_point()
 
 #' x, y, and color get labeled
 #'
-#+ fig.width = 7
+#+ fig.width = 7, fig.height = 5
 p + (p + pm_gg_labs(spec))
 
 #' ## Fill
