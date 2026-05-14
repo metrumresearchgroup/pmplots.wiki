@@ -1,7 +1,7 @@
 pmp-gg-labs and pm-gg-labs examples (gh-122)
 ================
 kyleb
-2026-04-25
+2026-05-14
 
 ``` r
 library(dplyr)
@@ -545,7 +545,7 @@ dv_preds(data) %>%
 
 For composite plots, this might not be straightfoward.
 
-Use `col_break` to name a specific column and break that axis title
+Use `var_break` to name a specific column and break that axis title
 wherever it appears.
 
 ``` r
@@ -560,10 +560,43 @@ npde_panel(data) & pmp_gg_labs(spec2)
 
 ``` r
 npde_panel(data) &
-  pmp_gg_labs(spec2, col_break = c(TIME = 25, TAD = 10))
+  pmp_gg_labs(spec2, var_break = c(TIME = 25, TAD = 10))
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->
+
+## General label breaking
+
+``` r
+p <- ggplot(data, aes(TIME, DV)) + geom_point()
+p <- p + labs(x = "Time after very first dose (hr)",
+              y = "CX1123 unbound concentration (ng/mL)")
+```
+
+Break according to variable name
+
+``` r
+p + pm_gg_break(TIME = 15, DV = 18)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-43-1.png)<!-- -->
+
+Break according to aesthetic name
+
+``` r
+p + pm_gg_break_aes(x = 15, y = 18)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-44-1.png)<!-- -->
+
+Break a patchwork plot
+
+``` r
+p <- npde_panel(data)
+p & pm_gg_break(PRED = 15, TAD = 12)
+```
+
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
 
 # Label other aesthetics
 
@@ -583,7 +616,7 @@ x, y, and color get labeled
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-43-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-47-1.png)<!-- -->
 
 ## Fill
 
@@ -595,7 +628,7 @@ p <- ggplot(data, aes(CPc, HT, fill = factor(CP))) + geom_boxplot()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-49-1.png)<!-- -->
 
 ## Linetype
 
@@ -609,7 +642,7 @@ p <- ggplot(dd, aes(TIME, DV, lty = factor(CP))) + geom_line()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-47-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-51-1.png)<!-- -->
 
 ## Shape
 
@@ -621,4 +654,4 @@ p <- ggplot(dd, aes(TIME, DV, shape = factor(CP))) + geom_point()
 p + (p + pm_gg_labs(spec))
 ```
 
-![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-49-1.png)<!-- -->
+![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-53-1.png)<!-- -->

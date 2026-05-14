@@ -267,7 +267,7 @@ dv_preds(data) %>%
 #'
 #' For composite plots, this might not be straightfoward.
 #'
-#' Use `col_break` to name a specific column and break
+#' Use `var_break` to name a specific column and break
 #' that axis title wherever it appears.
 spec2 <- update_short(spec, TIME = "Time after the very first dose")
 
@@ -276,7 +276,25 @@ npde_panel(data) & pmp_gg_labs(spec2)
 
 #+ fig.height = 7
 npde_panel(data) &
-  pmp_gg_labs(spec2, col_break = c(TIME = 25, TAD = 10))
+  pmp_gg_labs(spec2, var_break = c(TIME = 25, TAD = 10))
+
+
+#' ## General label breaking
+#'
+p <- ggplot(data, aes(TIME, DV)) + geom_point()
+p <- p + labs(x = "Time after very first dose (hr)",
+              y = "CX1123 unbound concentration (ng/mL)")
+
+#' Break according to variable name
+p + pm_gg_break(TIME = 15, DV = 18)
+
+#' Break according to aesthetic name
+p + pm_gg_break_aes(x = 15, y = 18)
+
+#' Break a patchwork plot
+p <- npde_panel(data)
+p & pm_gg_break(PRED = 15, TAD = 12)
+
 
 #' # Label other aesthetics
 #'
