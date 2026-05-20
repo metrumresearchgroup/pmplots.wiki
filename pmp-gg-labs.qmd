@@ -1,0 +1,49 @@
+---
+title: "Labeling ggplot aesthetics"
+subtitle: What's new in pmplots
+author: Kyle Baron
+date: May 11, 2026
+format: 
+  revealjs: 
+    slide-number: true
+    embed-resources: true
+    css: assets/styles.css
+    width: 1600
+    height: 900
+    margin: 0.05
+# execute:
+#   enabled: false
+---
+
+# Overview
+
+- New functionality linking pmplots and yspec
+  - Label ggplot aesthetics
+- Origin
+  - AZ template update
+  - Several requests over the years
+  - claude made some crucial contributions
+- Default behavior doesn't change
+  - Opt out by doing nothing
+- By opting in, yspec becomes even more centralized to 
+  the workflow
+  - Make it worth your while for filling out this stupid `.yaml` file every project
+
+# ggplot2 aesthetics
+
+- x
+- y
+- colour
+- fill
+- shape
+- linetype
+
+Anything you would label through `ggplot2::labs()`
+
+
+# yspec concepts
+
+- primary yaml file (e.g., `er.yaml` or `pk.yaml`)
+- lookup file (e.g., `lookup.yaml`)
+- extension file (e.g., `extend.yaml`)
+

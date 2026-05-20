@@ -130,12 +130,12 @@ p <- dv_pred(data)
 
 p
 
-p <- pmp_relabel(p, spec)
+p <- pm_relabel(p, spec)
 
 p
 
 #' ## List of pmplots
-p <- dv_preds(data) %>% pmp_relabel(spec)
+p <- dv_preds(data) %>% pm_relabel(spec)
 
 #+ fig.width = 8, fig.height = 4
 pm_grid(p)
@@ -152,7 +152,7 @@ class(p)[[1]]
 p
 
 #+ fig.height = 8
-pmp_relabel(p, spec)
+pm_relabel(p, spec)
 
 #' ## Relabel ggplots
 
@@ -195,7 +195,7 @@ p <- res_pred(data)
 
 tmp <- list(RES = "Model residuals", PRED = "Pedict")
 
-pmp_relabel(p, spec, tmp)
+pm_relabel(p, spec, tmp)
 
 #' ## Relabel at
 #'
@@ -221,7 +221,7 @@ pm_grid(p)
 #' ### Relabel pmplot
 p <- dv_pred(data)
 
-p + pmp_gg_labs(spec)
+p + pm_gg_labs(spec)
 
 #' ### Relabel ggplot
 p <- ggplot(data, aes(TIME, DV)) + geom_point()
@@ -252,12 +252,12 @@ p + pm_gg_labs(spec, y = I("dependent variable"))
 
 #+ fig.height = 4
 dv_preds(data) %>%
-  pm_grid() & pmp_gg_labs(spec)
+  pm_grid() & pm_gg_labs(spec)
 #+
 
 #+ fig.height = 4
 dv_preds(data) %>%
-  pm_grid() & pmp_gg_labs(spec, x_break = 25)
+  pm_grid() & pm_gg_labs(spec, x_break = 25)
 #+
 
 #' ### Dynamically break a specific column
@@ -272,11 +272,11 @@ dv_preds(data) %>%
 spec2 <- update_short(spec, TIME = "Time after the very first dose")
 
 #+ fig.height = 7
-npde_panel(data) & pmp_gg_labs(spec2)
+npde_panel(data) & pm_gg_labs(spec2)
 
 #+ fig.height = 7
 npde_panel(data) &
-  pmp_gg_labs(spec2, var_break = c(TIME = 25, TAD = 10))
+  pm_gg_labs(spec2, var_break = c(TIME = 25, TAD = 10))
 
 
 #' ## General label breaking

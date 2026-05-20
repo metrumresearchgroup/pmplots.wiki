@@ -1,7 +1,7 @@
 pmp-gg-labs and pm-gg-labs examples (gh-122)
 ================
 kyleb
-2026-05-14
+2026-05-20
 
 ``` r
 library(dplyr)
@@ -325,7 +325,7 @@ p
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
 
 ``` r
-p <- pmp_relabel(p, spec)
+p <- pm_relabel(p, spec)
 
 p
 ```
@@ -335,7 +335,7 @@ p
 ## List of pmplots
 
 ``` r
-p <- dv_preds(data) %>% pmp_relabel(spec)
+p <- dv_preds(data) %>% pm_relabel(spec)
 ```
 
 ``` r
@@ -363,7 +363,7 @@ p
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
 
 ``` r
-pmp_relabel(p, spec)
+pm_relabel(p, spec)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
@@ -440,7 +440,7 @@ p <- res_pred(data)
 
 tmp <- list(RES = "Model residuals", PRED = "Pedict")
 
-pmp_relabel(p, spec, tmp)
+pm_relabel(p, spec, tmp)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-26-1.png)<!-- -->
@@ -478,7 +478,7 @@ pm_grid(p)
 ``` r
 p <- dv_pred(data)
 
-p + pmp_gg_labs(spec)
+p + pm_gg_labs(spec)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-29-1.png)<!-- -->
@@ -527,14 +527,14 @@ Could be some trial and error, but beats doing it yourself in the spec
 
 ``` r
 dv_preds(data) %>%
-  pm_grid() & pmp_gg_labs(spec)
+  pm_grid() & pm_gg_labs(spec)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-35-1.png)<!-- -->
 
 ``` r
 dv_preds(data) %>%
-  pm_grid() & pmp_gg_labs(spec, x_break = 25)
+  pm_grid() & pm_gg_labs(spec, x_break = 25)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-37-1.png)<!-- -->
@@ -553,14 +553,14 @@ spec2 <- update_short(spec, TIME = "Time after the very first dose")
 ```
 
 ``` r
-npde_panel(data) & pmp_gg_labs(spec2)
+npde_panel(data) & pm_gg_labs(spec2)
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
 
 ``` r
 npde_panel(data) &
-  pmp_gg_labs(spec2, var_break = c(TIME = 25, TAD = 10))
+  pm_gg_labs(spec2, var_break = c(TIME = 25, TAD = 10))
 ```
 
 ![](pmp-gg-labs-examples_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->
